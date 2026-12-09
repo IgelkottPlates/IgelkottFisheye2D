@@ -6,7 +6,8 @@
 # matchbox/ does not match shader/ (build_shaders.py --check). The test (verify_windows.py / verify_mac.py) runs first.
 #
 #   python tools/build_mac_package.py
-import os, subprocess, sys, time, zipfile
+import os
+import shutil, subprocess, sys, time, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 version = open(os.path.join(ROOT, "VERSION"), encoding="utf-8").read().strip()
@@ -32,7 +33,13 @@ if subprocess.run(["codesign", "--verify", "--strict", PLUGIN]).returncode:
 dist = os.path.join(os.path.dirname(ROOT), "_releases", "IgelkottFisheye")
 os.makedirs(dist, exist_ok=True)
 out = os.path.join(dist, "IgelkottFisheye-Mac.zip")
-with zipfile.ZipFile(out + ".tmp", "w", zipfile.ZIP_DEFLATED) as z:
+# The zip is made outside Drive and then copied in. A ".tmp" file in the Drive folder is ignored by Synology Drive's
+# File Provider, which marks it com.apple.fileprovider.ignore#P; the mark stays through the rename, and the finished zip
+# never synced to the other computers (2026-12-09, release v0.25).
+cache = os.path.join(os.path.expanduser("~"), "Library", "Caches", "Igelkott", "IgelkottLiveFXFisheye")
+os.makedirs(cache, exist_ok=True)
+tmp = os.path.join(cache, "IgelkottFisheye-Mac.zip")
+with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as z:
     for src, dst in files:
         with open(os.path.join(ROOT, src), "rb") as fh:
             data = fh.read().replace(b"\r\n", b"\n")           # Mac line endings
@@ -51,5 +58,5 @@ with zipfile.ZipFile(out + ".tmp", "w", zipfile.ZIP_DEFLATED) as z:
             info.compress_type = zipfile.ZIP_DEFLATED
             with open(full, "rb") as fh:
                 z.writestr(info, fh.read())
-os.replace(out + ".tmp", out)
+shutil.copyfile(tmp, out)                                      # a new file in Drive: no xattrs carried over
 print("Built " + out)
