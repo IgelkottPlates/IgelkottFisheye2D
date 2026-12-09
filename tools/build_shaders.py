@@ -148,14 +148,21 @@ def generated(version):
     wrapper = read("shader", "matchbox.glsl").replace(sampler, "", 1).replace("FETCH(", "texture2D(front, ")
     matchbox = ("#version 120\n\n// IgelkottFisheye2D for Assimilate Live FX - Igelkott Film AB\n" + note + "\n" + sampler + "\n"
                 + numbers(cams) + colours(tok) + "\n" + core("texture2D(front, ", "", "") + "\n" + wrapper)
+    # The struct goes before the core, whose helpers take it as their first parameter
+    pixera_src = read("shader", "pixera.glsl")
+    cut = pixera_src.index("\n};\n") + 4
+    pixera_struct, pixera_rest = pixera_src[:cut], pixera_src[cut:]
     pixera = ("#if defined(GPUPAD)\n#version 450\n"
               "vec4 texture_(sampler2D s, vec2 tc) { return texture(s, tc); }\n"
               "vec4 texture_(sampler3D s, vec3 tc) { return texture(s, tc); }\n"
               "#define texture texture_\n#endif\n\n"
               "// IgelkottFisheye for PIXERA - Igelkott Film AB\n" + note + "\n" + numbers(cams) + colours(tok) + "\n"
-              "// The source, fractions of the picture with the top row first (PIXERA's texture coordinates run up)\n"
-              "vec4 igkFetch(sampler2D t, vec2 p) { return texture(t, vec2(p.x, 1.0 - p.y)); }\n\n"
-              + core("igkFetch(igkSrc, ", "sampler2D igkSrc, ", "igkSrc, ") + "\n" + read("shader", "pixera.glsl"))
+              + pixera_struct + "\n"
+              "// The source, fractions of the picture with the top row first (PIXERA's texture coordinates run up). The\n"
+              "// helpers take the whole struct: in PIXERA the layer (s.sampler) is not a plain sampler2D and cannot be passed\n"
+              "// as one (NVIDIA C1102, 2026-12-09); texture(s.sampler, ...) is the only way it is read.\n"
+              "vec4 igkFetch(IgelkottFisheye s, vec2 p) { return texture(s.sampler, vec2(p.x, 1.0 - p.y)); }\n\n"
+              + core("igkFetch(igkSrc, ", "IgelkottFisheye igkSrc, ", "igkSrc, ") + "\n" + pixera_rest)
     xml = read("shader", "IgelkottFisheye2D.xml").replace("@VERSION@", version)
     return {("matchbox", "IgelkottFisheye2D.glsl"): matchbox, ("matchbox", "IgelkottFisheye2D.xml"): xml,
             ("pixera", "IgelkottFisheye.glsl"): pixera, ("resolve", "IgelkottFisheye.fuse"): resolve_fuse(cams, tok, version),

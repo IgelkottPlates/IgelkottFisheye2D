@@ -7,6 +7,10 @@ BUILD_DIR="${IGELKOTT_BUILD_PATH:-$HOME/Library/Caches/Igelkott/$APP_NAME}"
 APP_DIR="$BUILD_DIR/$APP_NAME.app"
 "$SRC_ROOT/build-app.sh"
 [[ -d "$APP_DIR" ]] || { echo "ERROR: $APP_DIR is missing"; exit 1; }
+# build-app.sh signs; nothing here signs again. Show the Team ID so an ad hoc build is noticed before it is deployed.
+TEAM="$(codesign -dv "$APP_DIR" 2>&1 | sed -n 's/^TeamIdentifier=//p')"
+echo "==> Signed: TeamIdentifier=${TEAM:-none}"
+[[ "$TEAM" == "Y2HFGHB3F4" ]] || echo "WARNING: not signed with Apple Development (Team ID Y2HFGHB3F4); macOS asks again after the update"
 DEST=""
 for root in "$HOME/Library/CloudStorage/"SynologyDrive-*"/Igelkott Appar/_applaunchers"; do
     [[ -d "$root" ]] && DEST="$root" && break

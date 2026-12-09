@@ -1,7 +1,7 @@
 #!/bin/bash
 # Builds IgelkottFisheye.plugin for After Effects (Mac, universal: Apple Silicon and Intel) from ae/ (Rust, the after-effects crate) and
 # the kernel in resolve/IgelkottFisheye.fuse (see ae/build.rs). The build goes to ~/Library/Caches (no build output in
-# the project folder). Signed with the first "Apple Development" identity, or ad hoc: After Effects 25.2 and later do not
+# the project folder). Signed with Igelkott's shared identity (Apple Development), or ad hoc: After Effects 25.2 and later do not
 # load an unsigned plugin.
 #
 #   ae/build-plugin.sh            -> <cache>/IgelkottFisheye.plugin
@@ -41,10 +41,12 @@ cat > "$B/Contents/Info.plist" <<PLIST
 </dict>
 </plist>
 PLIST
-CERT="$(security find-identity -v -p codesigning | grep -m1 'Apple Development' | awk '{print $2}' || true)"
-codesign --force --options runtime --timestamp=none --sign "${CERT:--}" "$B"
+SIGN_SCRIPT="$ROOT/../_atlas/scripts/sign-identity.sh"   # Igelkott's shared identity choice; a clone signs ad hoc
+if [ -f "$SIGN_SCRIPT" ]; then SIGN_ID="$(bash "$SIGN_SCRIPT")"; else SIGN_ID="-"; fi
+codesign --force --options runtime --timestamp=none --sign "$SIGN_ID" "$B"
 codesign --verify --strict "$B"
-echo "Built $B ($VERSION, signed ${CERT:+with Apple Development}${CERT:-ad hoc})"
+echo "Built $B ($VERSION, $(codesign -dv "$B" 2>&1 | grep -E '^(TeamIdentifier|Signature)=' | tr '
+' ' '))"
 if [ "${1:-}" = "--install" ]; then
     DEST="/Library/Application Support/Adobe/Common/Plug-ins/7.0/MediaCore"
     /usr/bin/osascript -e "do shell script \"rm -rf '$DEST/$NAME.plugin' && cp -R '$B' '$DEST/'\" with administrator privileges"

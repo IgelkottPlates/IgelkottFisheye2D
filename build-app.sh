@@ -70,6 +70,13 @@ cat > "$APP_DIR/Contents/Info.plist" <<PLIST
 </plist>
 PLIST
 xattr -cr "$APP_DIR" || true
+# Signing: the identity comes from Igelkott's shared script (Apple Development, Team ID Y2HFGHB3F4, so macOS keeps
+# "Always Allow" across builds). A clone without ../_atlas signs ad hoc. Inner binaries first, then the bundle.
+SIGN_SCRIPT="$SRC_ROOT/../_atlas/scripts/sign-identity.sh"
+if [[ -f "$SIGN_SCRIPT" ]]; then SIGN_ID="$(bash "$SIGN_SCRIPT")"; else SIGN_ID="-"; echo "WARNING: $SIGN_SCRIPT is missing, signing ad hoc"; fi
+codesign --force --sign "$SIGN_ID" "$APP_DIR/Contents/MacOS/directionlock" "$APP_DIR/Contents/MacOS/autoyaw"
+codesign --force --sign "$SIGN_ID" "$APP_DIR"
+codesign --verify --strict "$APP_DIR" || { echo "ERROR: the signature does not verify"; exit 1; }
 echo "==> Done: $APP_DIR"
 [[ $OPEN_AFTER -eq 1 ]] && open "$APP_DIR"
 exit 0

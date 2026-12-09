@@ -48,7 +48,10 @@ vec4 texture(IgelkottFisheye s, vec2 tex_coords) {
 	// (MTF50 0.513 against 0.420, 2026-11-23). Taken first, outside any branch.
 	vec2 ddx = dFdx(tex_coords);
 	vec2 ddy = dFdy(tex_coords);
-	float tag = igkTag(s.sampler, 0.0);         // always: a plate without the tag is refused (Eric 2026-11-23)
+	// The layer is passed on as the whole struct, never as s.sampler: in PIXERA the layer's sampler is not a plain sampler2D
+	// (effects stack on it), and handing it to a function that takes a sampler2D fails to compile (NVIDIA error C1102,
+	// "incompatible type for parameter #1", Nelly 2026-12-09). Only texture(s.sampler, …) reads it.
+	float tag = igkTag(s, 0.0);                 // always: a plate without the tag is refused (Eric 2026-11-23)
 	vec3 pl = igkPlate(tag, s.camera, s.pointing);
 	int cam = int(pl.x + 0.5);
 	vec3 sum = vec3(0.0);
@@ -73,7 +76,7 @@ vec4 texture(IgelkottFisheye s, vec2 tex_coords) {
 					d = igkWallDirection(c, right ? w - splitX : splitX, right ? rRight : rLeft, right ? s.fovR : s.fov);
 				}
 				vec2 p = igkLensPoint(d, cam, pl.y > 0.5);
-				if (igkInside(p)) sum += igkFetch(s.sampler, p).rgb;
+				if (igkInside(p)) sum += igkFetch(s, p).rgb;
 			}
 		}
 	}

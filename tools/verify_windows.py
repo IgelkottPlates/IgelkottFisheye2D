@@ -36,7 +36,7 @@ VCENTER = (2848.031459694644, 2854.3896750742356)
 VK = (1440.3464186123263, -21.606695057429874, 0.09789618777410111, -0.0002943394610105899)
 ZREF = 3872.0
 ZCENTER = (1936.0, 1936.0)
-ZK = (965.3796533166083, -9.478101051830038, 0.2498244786039206, -0.5051113655662752)
+ZK = (955.6999975218215, -14.335492519100505, 0.0645037427635139, -0.00013646650173668257)
 CAMS = {1: (REF, CENTER, K), 2: (VREF, VCENTER, VK), 3: (ZREF, ZCENTER, ZK)}
 # The colours from IgelkottDesign's tokens, which build_shaders.py copies to shader/tokens.json (atlas rule 17)
 with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "shader", "tokens.json"),

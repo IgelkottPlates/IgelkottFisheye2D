@@ -240,7 +240,7 @@ checksum = "e5274423e17b7c9fc20b6e7e208532f9b19825d82dfd615708b70edd83df41f1"
 
 [[package]]
 name = "igelkottfisheye"
-version = "0.23.0"
+version = "0.24.0"
 dependencies = [
  "after-effects",
  "cc",

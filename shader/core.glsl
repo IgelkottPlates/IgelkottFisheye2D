@@ -2,7 +2,7 @@
 // for Live FX (Matchbox, GLSL 1.20) and PIXERA (GLSL 4.50): tools/build_shaders.py puts the camera numbers in front of this text and one of the
 // wrappers (matchbox.glsl, pixera.glsl) after it. Keep to what both read: no integer bit operations, no arrays, no
 // `texture2D`. In shader/core.glsl the source is read with a placeholder the script swaps for each host (uv in fractions
-// of the picture, top row first); functions that read it take the sampler as a first parameter in PIXERA only.
+// of the picture, top row first); functions that read it take the effect's struct (whose `sampler` is the layer) as a first parameter in PIXERA only.
 //
 // Directions: y up, z straight ahead (yaw 0 = the middle of the equirect FisheyetoEqui makes), x right.
 // The lens points straight up: theta from the zenith, r(theta) = k1*t + k2*t^3 + k3*t^5 + k4*t^7,
