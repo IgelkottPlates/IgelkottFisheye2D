@@ -1,13 +1,13 @@
 //@implements: sampler2D
 struct IgelkottFisheye {
 	sampler2D sampler;
-	//@ label: "Camera (igelkottplates.com)", editor: enum, enum_default: 0, values: "Auto_(tag), PYXIS_12K, Sony_Venice_2, Z-Cam_E2_S6"
+	//@ label: "Camera - igelkottplates.com", editor: enum, enum_default: 0, values: "Auto_tag, PYXIS_12K, Sony_Venice_2, Z-Cam_E2_S6"
 	int camera;
-	//@ label: "Pointing", editor: enum, enum_default: 0, values: "Auto_(tag), Zenith, Nadir"
+	//@ label: "Pointing", editor: enum, enum_default: 0, values: "Auto_tag, Zenith, Nadir"
 	int pointing;
-	//@ label: "Offset X (% of height)", editor: range, min: -200, max: 200, range_min: -200, range_max: 200, range_default: 0
+	//@ label: "Offset X % of height", editor: range, min: -200, max: 200, range_min: -200, range_max: 200, range_default: 0
 	float offsetX;
-	//@ label: "Offset Y (% of height)", editor: range, min: -200, max: 200, range_min: -200, range_max: 200, range_default: 0
+	//@ label: "Offset Y % of height", editor: range, min: -200, max: 200, range_min: -200, range_max: 200, range_default: 0
 	float offsetY;
 	//@ label: "Mode", editor: enum, enum_default: 0, values: "Wall, Equirect"
 	int mode;
@@ -17,9 +17,9 @@ struct IgelkottFisheye {
 	float pitch;
 	//@ label: "Roll", editor: range, min: -180, max: 180, range_min: -180, range_max: 180, range_default: 0
 	float roll;
-	//@ label: "FOV (horizontal)", editor: range, min: 1, max: 179, range_min: 1, range_max: 179, range_default: 90
+	//@ label: "FOV horizontal", editor: range, min: 1, max: 179, range_min: 1, range_max: 179, range_default: 90
 	float fov;
-	//@ label: "Aspect (width / height)", editor: range, min: 0.1, max: 10, range_min: 0.1, range_max: 10, range_default: 1.7778
+	//@ label: "Aspect width / height", editor: range, min: 0.1, max: 10, range_min: 0.1, range_max: 10, range_default: 1.7778
 	float aspect;
 	//@ label: "Split", editor: bool, bool_default: false
 	bool split;
@@ -31,11 +31,11 @@ struct IgelkottFisheye {
 	float pitchR;
 	//@ label: "Right Roll", editor: range, min: -180, max: 180, range_min: -180, range_max: 180, range_default: 0
 	float rollR;
-	//@ label: "Right FOV (horizontal)", editor: range, min: 1, max: 179, range_min: 1, range_max: 179, range_default: 90
+	//@ label: "Right FOV horizontal", editor: range, min: 1, max: 179, range_min: 1, range_max: 179, range_default: 90
 	float fovR;
-	//@ label: "Right Offset X (% of height)", editor: range, min: -200, max: 200, range_min: -200, range_max: 200, range_default: 0
+	//@ label: "Right Offset X % of height", editor: range, min: -200, max: 200, range_min: -200, range_max: 200, range_default: 0
 	float offsetXR;
-	//@ label: "Right Offset Y (% of height)", editor: range, min: -200, max: 200, range_min: -200, range_max: 200, range_default: 0
+	//@ label: "Right Offset Y % of height", editor: range, min: -200, max: 200, range_min: -200, range_max: 200, range_default: 0
 	float offsetYR;
 };
 

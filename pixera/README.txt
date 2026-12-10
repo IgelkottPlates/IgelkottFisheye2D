@@ -15,9 +15,19 @@ Install
 3. The effect is then under Effects > Custom > IgelkottFisheye.
 
 
+Colour
+------
+Igelkott plates are ACEScct (AP1). The file carries no colour tag PIXERA can
+read, so the clip's Color Space shows "No OCIO match". Set it once for the
+project: Settings > Color > In (Defaults) > Color Space: ACEScct, and leave each
+clip on "Default (Defined in Settings)". For an HDR wall choose Workflow Preset
+HDR PQ first (Out: Rec.2100-PQ - Display), then set In to ACEScct again, since
+the preset resets it.
+
+
 Using the effect
 ----------------
-Camera and Pointing on Auto (tag), the default: the camera and whether the lens
+Camera and Pointing on Auto tag, the default: the camera and whether the lens
 pointed up (zenith) or down (nadir) are read from the small black and white tag
 that IgelkottDarkroom and Fisheye to Equi write next to the QR codes in the
 corners. Choose PYXIS 12K, Sony Venice 2 or Z-Cam E2 S6, and Zenith or Nadir,
@@ -54,7 +64,12 @@ The effect is drawn on a graphics card (OpenGL 4.5 on Windows) and compared
 pixel by pixel with the lens model: within 0.1 source pixels. In Mode
 Equirect followed by PIXERA's own Equirectangular effect, every pixel lands
 within 0.4 source pixels of where the lens model puts it.
-Not yet checked inside PIXERA itself.
+Checked inside PIXERA 26.2 (Windows): the effect loads with all its controls.
+A tagged Sony Venice 2 zenith plate (NotchLC) plays on a flat screen with Camera and Pointing on Auto tag.
+Taken from PIXERA's NDI output on a 7680 x 2160 LED wall, the picture matches the
+lens model within half a pixel and is as sharp, also with Split (Right Yaw 90 and
+180). Judge sharpness on an output: PIXERA's Timeline Export renders the effect
+smaller and scales it up.
 
 
 Igelkott Film AB

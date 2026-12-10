@@ -1,6 +1,6 @@
 [package]
 name = "igelkottfisheye"
-version = "0.25.0"
+version = "0.26.0"
 authors = ["Igelkott Film AB"]
 edition = "2024"
 description = "IgelkottFisheye for Adobe After Effects: Igelkott fisheye plates straight onto a wall, through the lens model"

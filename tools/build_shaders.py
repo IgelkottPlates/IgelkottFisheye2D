@@ -152,6 +152,11 @@ def generated(version):
     pixera_src = read("shader", "pixera.glsl")
     cut = pixera_src.index("\n};\n") + 4
     pixera_struct, pixera_rest = pixera_src[:cut], pixera_src[cut:]
+    # PIXERA drops a control whose label or values hold a parenthesis ("sampler label section invalid" in its log,
+    # PIXERA 26.2, 2026-12-10): Camera, FOV and Offset were missing from the panel. % / - . are fine.
+    for line in pixera_struct.splitlines():
+        if line.strip().startswith("//@") and ("(" in line or ")" in line):
+            sys.exit("build_shaders: PIXERA drops this control, no parentheses in //@ lines: " + line.strip())
     pixera = ("#if defined(GPUPAD)\n#version 450\n"
               "vec4 texture_(sampler2D s, vec2 tc) { return texture(s, tc); }\n"
               "vec4 texture_(sampler3D s, vec3 tc) { return texture(s, tc); }\n"
